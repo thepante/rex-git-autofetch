@@ -175,12 +175,19 @@ on the same version, run `git_autofetch_stop` and then `git_autofetch_start`.
 3. Run `rex config reload` again.
 4. Delete `~/.config/rex/rex-git-autofetch` and `~/.local/state/rex-git-autofetch`.
 
-## Tests
+## Contributions
 
-Run them with Rex from the clone:
+Issues and pull requests are welcome.
+
+For a fetch problem, include what the watcher reported: the status (`rex do git_autofetch_status`)
+and, with `log = true`, `git-autofetch.log` in the state directory show what it tried and why it
+failed.
+
+When you change the plugin, run the tests from the clone:
 
 ```sh
 rex do tests/run.lua
 ```
 
-The command prints the number of checks that passed, or the names of the checks that failed.
+They cover option validation and path matching, and print the number of checks that passed, or
+the names of the checks that failed.
