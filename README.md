@@ -136,26 +136,12 @@ prompt or a status tool to show the branch state.
 
 ## Troubleshooting
 
-**No repositories in the status.** The watcher only scans terminals that exist when a scan runs. A
-`repos` list that is empty means no pane matches `scan_paths`.
-
-**The watcher does not start.** Run `rex config check` and look for an error from
-`rex-git-autofetch`. If the module is not found, the clone is not in the configuration directory
-that Rex reads.
-
-**Authentication fails.** Make sure the server can reach the same SSH agent and keys as your
-shell. On macOS the server usually inherits `SSH_AUTH_SOCK`; when it does not, set `ssh_command`
-to a command that uses the key you want, or use an HTTPS remote with a credential helper.
-
-**A fetch times out.** A fetch that Rex stops starts over on the next try. Raise `timeout` when a
-repository needs longer than ten seconds.
-
-**`git` is not found.** Set `git` to the absolute path, such as `"/opt/homebrew/bin/git"`. This
-helps when the server starts with a minimal `PATH`.
-
-**See what the watcher did.** Set `log = true`, reload, and read
-`~/.local/state/rex-git-autofetch/git-autofetch.log`. The status also reports the last error for
-each repository.
+- **No repositories in the status**: the watcher only scans terminals that exist when a scan runs. An empty `repos` list means no pane matches `scan_paths`.
+- **The watcher does not start**: run `rex config check` and look for an error from `rex-git-autofetch`. If the module is not found, the clone is not in the configuration directory that Rex reads.
+- **Authentication fails**: make sure the server can reach the same SSH agent and keys as your shell. On macOS the server usually inherits `SSH_AUTH_SOCK`; when it does not, set `ssh_command` to a command that uses the key you want, or use an HTTPS remote with a credential helper.
+- **A fetch times out**: a fetch that Rex stops starts over on the next try. Raise `timeout` when a repository needs longer than ten seconds.
+- **`git` is not found**: set `git` to the absolute path, such as `"/opt/homebrew/bin/git"`. This helps when the server starts with a minimal `PATH`.
+- **See what the watcher did**: set `log = true`, reload, and read `~/.local/state/rex-git-autofetch/git-autofetch.log`. The status also reports the last error for each repository.
 
 ## Update
 
